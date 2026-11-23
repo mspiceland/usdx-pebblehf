@@ -9,6 +9,7 @@ This manual is available [online](https://github.com/mspiceland/usdx-pebblehf/bl
 ## Contents
 
 - [Introduction](#introduction)
+- [Power](#power)
 - [Controls](#controls)
 - [Basic Operation](#basic-operation)
 - [Menu System](#menu-system)
@@ -32,6 +33,18 @@ Pebble HF is an ultra-affordable, ultra-portable QRP transceiver for the 20-mete
 - **Built-in:** CW straight key, microphone, 1602 LCD display
 
 For more information, visit [pebblehf.com](https://pebblehf.com).
+
+---
+
+## Power
+
+Pebble HF has two power options. Use only one at a time.
+
+- **Barrel plug (7–14V DC only)** — Provides full output power (~5W PEP). **Never power the radio with more than 14V.**
+- **USB-C port (standard 5V USB only)** — Provides reduced output power (~1W). The radio must **only** be powered from a standard 5V USB source using a standard USB cable.
+
+> **⚠️ WARNING: Do not use non-standard USB devices or cables.**
+> Some people have modified USB-C PD cables by fitting Anderson Powerpole connectors. Such cables can be connected backwards or to a 12V source, injecting 12V into the USB-C port. **This will destroy the Pebble HF.** Never plug a modified, home-made, or non-standard USB device or cable into the USB-C port.
 
 ---
 
