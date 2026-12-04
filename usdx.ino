@@ -3841,11 +3841,11 @@ void start_rx()
   if(dsp_cap == SDR){
 //#define SWAP_RX_IQ 1    // Swap I/Q ADC inputs, flips RX sideband
 #ifdef SWAP_RX_IQ
-    adc_start(1, !(att == 1)/*true*/, F_ADC_CONV); admux[0] = ADMUX;
-    adc_start(0, !(att == 1)/*true*/, F_ADC_CONV); admux[1] = ADMUX;
+    adc_start(1, !(att & 0x01)/*true*/, F_ADC_CONV); admux[0] = ADMUX;
+    adc_start(0, !(att & 0x01)/*true*/, F_ADC_CONV); admux[1] = ADMUX;
 #else
-    adc_start(0, !(att == 1)/*true*/, F_ADC_CONV); admux[0] = ADMUX;
-    adc_start(1, !(att == 1)/*true*/, F_ADC_CONV); admux[1] = ADMUX;
+    adc_start(0, !(att & 0x01)/*true*/, F_ADC_CONV); admux[0] = ADMUX;
+    adc_start(1, !(att & 0x01)/*true*/, F_ADC_CONV); admux[1] = ADMUX;
 #endif //SWAP_RX_IQ
   } else { // ANALOG, DSP
     adc_start(0, false, F_ADC_CONV); admux[0] = ADMUX; admux[1] = ADMUX;
@@ -3983,7 +3983,7 @@ void switch_rxtx(uint8_t tx_enable){
       if((!semi_qsk_timeout) || (!semi_qsk))   // enable RX when no longer in semi-qsk phase; so RX and NTX/PTX outputs are switching only when in RX mode
 #endif //SEMI_QSK
       {
-        digitalWrite(RX, !(att == 2)); // RX (enable RX when attenuator not on)
+        digitalWrite(RX, !(att & 0x02)); // RX (enable RX when attenuator not on)
 #ifdef NTX
         digitalWrite(NTX, HIGH);  // RX (disable TX)
 #endif //NTX
