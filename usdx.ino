@@ -3850,6 +3850,9 @@ void start_rx()
   } else { // ANALOG, DSP
     adc_start(0, false, F_ADC_CONV); admux[0] = ADMUX; admux[1] = ADMUX;
   }
+  digitalWrite(RX, !(att & 0x02)); // apply saved ATT bit 1 (-20dB) at startup
+  pinMode(AUDIO1, (att & 0x04) ? OUTPUT : INPUT); // apply saved ATT bit 2 (-40dB) at startup
+  pinMode(AUDIO2, (att & 0x04) ? OUTPUT : INPUT);
   timer1_start(F_SAMP_PWM);
   timer2_start(F_SAMP_RX);  
   TCCR1A &= ~(1 << COM1B1); digitalWrite(KEY_OUT, LOW); // disable KEY_OUT PWM
